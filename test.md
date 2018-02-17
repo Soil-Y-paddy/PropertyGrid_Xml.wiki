@@ -1,5 +1,5 @@
 
-<pre>
+```C#
 class GridItem {
     [Description("あるファイルのパス")]
     [Editor(typeof(FileOpenEditor), typeof(UITypeEditor)),
@@ -7,4 +7,4 @@ class GridItem {
      public string FilePath{ get; set; }
 }
 
-</pre>
+```
