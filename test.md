@@ -1,5 +1,6 @@
 
 ```C#
+using PropertyGridEx;
 class GridItem {
     [Description("あるファイルのパス")]
     [Editor(typeof(FileOpenEditor), typeof(UITypeEditor)),
