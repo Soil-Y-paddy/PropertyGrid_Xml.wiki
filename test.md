@@ -8,3 +8,12 @@ class GridItem {
 }
 
 ```
+
+```C#
+// フォーム
+class Form {
+     private void Form_Load(){
+         propertyGrid1.SelectedObject = new GridItem();
+     }
+}
+```
