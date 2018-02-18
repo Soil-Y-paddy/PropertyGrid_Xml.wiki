@@ -22,7 +22,7 @@ public string File { get; set; }
 1. プロパティグリッドの該当する項目が選択すると右端にボタンが出現する<br>
 ![ダイアログ](image/daialog.png)
 2. ボタンを押すと、型指定されているクラス(例では FileOpenEditor )が生成され、`EditValue()`　が呼び出される。
-![ダイアログ呼び出し](image/daialog.png)
+![ダイアログ呼び出し](image/daialog2.png)
 
 ```C#
 public class FileOpenEditor : UITypeEditor
