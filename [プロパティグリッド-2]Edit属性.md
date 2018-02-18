@@ -42,8 +42,3 @@ public class FileOpenEditor : UITypeEditor
     }
 }
 ````
-
-
-## ファイルを開く(System.Designを使用)
-ファイルを開くダイアログを用いてファイル名を取得する状況はよくある。
-プロパティグリッドでも同様のことができる。
