@@ -1,0 +1,44 @@
+
+## プロパティグリッドのエディタ属性
+
+プロパティグリッドは基本的に、文字列や数値などの値をキーボードで入力する機能しか備わっていない。
+様々な入力方法を実現さセルには、`Editor`属性を追加する。
+`Editor`属性は以下のフローとボタンが準備される。
+
+```C#
+/// <summary>
+/// ファイルを開くダイアログエディタのサンプル
+/// </summary>
+[XmlElement("ファイル")]
+[Description("あるファイルのパス"),
+Category("エディタサンプル"), DisplayName("ファイル"),
+ Editor(typeof(FileOpenEditor), typeof(UITypeEditor)),
+ FileOpen("テキスト|*.txt;...")
+]
+public string File { get; set; }
+```
+
+
+1. プロパティグリッドの該当する項目が選択すると右端にボタンが出現する<br>
+![ダイアログ](image/daialog.png)
+2. ボタンを押すと、型指定されているクラス(例では FileOpenEditor )が生成され、`EditValue()`　が呼び出される。
+![ダイアログ呼び出し](image/daialog.png)
+
+```C#
+public class FileOpenEditor : UITypeEditor
+{
+
+    #region コンストラクタ
+    public FileOpenEditor() : base()
+    { }
+   #endregion
+
+    #region    メソッド
+
+    public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+    {
+        // ダイアログを生成
+        // .ShowDialog();
+    }
+}
+````
