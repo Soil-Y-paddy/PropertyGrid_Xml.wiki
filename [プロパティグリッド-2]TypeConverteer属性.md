@@ -81,3 +81,5 @@ public struct Size{
 }
 ```
 ![自作クラスは展開出来ない](image/TypeConverter2.png)
+
+# 1
