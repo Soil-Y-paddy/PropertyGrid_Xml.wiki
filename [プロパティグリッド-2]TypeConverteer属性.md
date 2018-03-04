@@ -113,48 +113,50 @@ public class SampleClass
     public Size Size2{get;set;}
 }
 
-    public class SizeConverter :  ExpandableObjectConverter
+
+public class SizeConverter :  ExpandableObjectConverter
+{
+    //コンバータがオブジェクトを指定した型に変換できるか
+    public override bool CanConvertTo( ITypeDescriptorContext context, Type destinationType )
     {
-        //コンバータがオブジェクトを指定した型に変換できるか
-        public override bool CanConvertTo( ITypeDescriptorContext context, Type destinationType )
-        {
-            // Size型のオブジェクトは変換可能
-            return　( destinationType == typeof( Size ) ) ? true
-                  : base.CanConvertTo( context, destinationType );
-        }
-
-        //指定した値オブジェクトを、指定した型に変換する
-        public override object ConvertTo( ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType )
-        {
-            if( destinationType == typeof( string ) && value is Size )
-            {
-                // プロパティグリッドの表示する方法を提供する
-                Size objSize = ( Size ) value;
-                return objSize.Width + "," + objSize.Height;
-            }
-            return base.ConvertTo( context, culture, value, destinationType );
-        }
-
-        //コンバータが特定の型のオブジェクトをコンバータの型に変換できるか
-        public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType )
-        {
-            // string 型なら変換可能とする
-            return ( sourceType == typeof( string ) ) ? true
-                  : base.CanConvertFrom( context, sourceType );
-        }
-
-        //指定した値をコンバータの型に変換する
-        public override object ConvertFrom( ITypeDescriptorContext context, CultureInfo culture, object value )
-        {
-            if( value is string )
-            {
-                // プロパティグリッドに入力された文字列を変換する方法を提供する
-                string[] aryStr = value.ToString( ).Split( new char[] { ',' }, 2 );
-                return new Size( int.Parse(aryStr[0]) , int.Parse( aryStr[1] ) );
-            }
-            return base.ConvertFrom( context, culture, value );
-        }
+        // Size型のオブジェクトは変換可能
+        return　( destinationType == typeof( Size ) ) ? true
+              : base.CanConvertTo( context, destinationType );
     }
 
+    //指定した値オブジェクトを、指定した型に変換する
+    public override object ConvertTo( ITypeDescriptorContext context, CultureInfo culture,
+       object value, Type destinationType )
+    {
+        if( destinationType == typeof( string ) && value is Size )
+        {
+            // プロパティグリッドの表示する方法を提供する
+            Size objSize = ( Size ) value;
+            return objSize.Width + "," + objSize.Height;
+        }
+        return base.ConvertTo( context, culture, value, destinationType );
+    }
+
+    //コンバータが特定の型のオブジェクトをコンバータの型に変換できるか
+    public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType )
+    {
+        // string 型なら変換可能とする
+        return ( sourceType == typeof( string ) ) ? true
+              : base.CanConvertFrom( context, sourceType );
+    }
+
+    //指定した値をコンバータの型に変換する
+    public override object ConvertFrom( ITypeDescriptorContext context, 
+        CultureInfo culture, object value )
+    {
+        if( value is string )
+        {
+            // プロパティグリッドに入力された文字列を変換する方法を提供する
+            string[] aryStr = value.ToString( ).Split( new char[] { ',' }, 2 );
+            return new Size( int.Parse(aryStr[0]) , int.Parse( aryStr[1] ) );
+        }
+        return base.ConvertFrom( context, culture, value );
+    }
+}
 
 ```
